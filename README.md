@@ -28,6 +28,20 @@ Porque o contexto do modelo é limitado, custa por token e o modelo se perde no 
 
 ## Começo rápido
 
+No Windows (PowerShell, na pasta do projeto):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env        # ajuste DATABASE_URL e os modelos, se necessário
+Get-Content schema.sql | docker exec -i rag-postgres psql -U postgres -d rag
+python -m src.ingest        # indexa os documentos de exemplo em docs/
+python -m src.ask "o que é RAG?"
+```
+
+No Linux/macOS:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -37,6 +51,16 @@ psql "$DATABASE_URL" -f schema.sql
 python -m src.ingest        # indexa os documentos de exemplo em docs/
 python -m src.ask "o que é RAG?"
 ```
+
+O Postgres acima é o do Docker (`docker run -d --name rag-postgres -e POSTGRES_PASSWORD=senha123 -e POSTGRES_DB=rag -p 5432:5432 pgvector/pgvector:pg16`). No `.env`, troque `usuario:senha` por `postgres:senha123` (o usuário e a senha desse container).
+
+## Se der erro
+
+- **`source` não é reconhecido (PowerShell):** `source` é comando de Linux. No Windows, o certo é `.venv\Scripts\Activate.ps1`.
+- **`pip` não é reconhecido:** o Python não entrou no PATH na instalação. Reinstala marcando "Add python.exe to PATH", ou usa `py -m pip` no lugar de `pip`.
+- **`No module named 'psycopg'`:** as dependências ainda não foram instaladas. Com o venv ativado, roda `pip install -r requirements.txt`.
+- **`Ollama não está respondendo`:** o Ollama não está rodando. Abre ele pelo menu Iniciar ou roda `ollama serve` num terminal separado. Depois baixa os modelos com `ollama pull nomic-embed-text` e `ollama pull llama3.1`.
+- **`Não é possível localizar o caminho 'schema.sql'`:** o terminal está em outra pasta. Roda `cd` para a pasta do projeto antes — o `schema.sql` tem que estar na pasta atual.
 
 ## Como funciona, arquivo por arquivo
 

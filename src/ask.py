@@ -54,4 +54,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RuntimeError as e:
+        # Erro esperado e explicado (ex.: Ollama fora do ar): mostra a
+        # mensagem e sai, sem o traceback gigante do Python.
+        print(f"\n{e}\n", file=sys.stderr)
+        sys.exit(1)

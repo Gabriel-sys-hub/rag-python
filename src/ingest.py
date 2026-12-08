@@ -4,16 +4,22 @@ Equivalente a `src/ingest.ts` do projeto Node.
 Rode da raiz do projeto: `python -m src.ingest`
 """
 
+import sys
 from pathlib import Path
 
 from .chunk import chunk_text
 from .db import get_connection
-from .ollama_client import embed
+from .ollama_client import embed, verificar_ollama
 
 DOCS_DIR = Path("docs")
 
 
 def main() -> None:
+    # Primeiro confirma que o Ollama está no ar — antes de abrir o banco
+    # e apagar a tabela. Sem isso, um ingest com o Ollama fora do ar
+    # apagava todos os chunks e não indexava nada no lugar.
+    verificar_ollama()
+
     files = [f for f in DOCS_DIR.iterdir() if f.suffix in (".txt", ".md")]
     if not files:
         print("Nenhum documento em docs/. Coloque .txt ou .md lá e rode de novo.")
@@ -46,4 +52,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RuntimeError as e:
+        # Erro esperado e explicado (ex.: Ollama fora do ar): mostra a
+        # mensagem e sai, sem o traceback gigante do Python.
+        print(f"\n{e}\n", file=sys.stderr)
+        sys.exit(1)
