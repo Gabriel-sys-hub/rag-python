@@ -1,0 +1,4 @@
+# Só 2 pacotes — o resto é biblioteca padrão do Python.
+# Rode: pip install -r requirements.txt
+psycopg[binary]>=3.2
+python-dotenv>=1.0
