@@ -17,11 +17,11 @@ python -m src.ask "o que é RAG?"
 python -m src.ask "por que não jogar o documento inteiro no prompt?"
 ```
 
-Se a resposta da pergunta 4 vier fraca, experimente mudar o tamanho do
-chunk em `src/chunk.py` (de 800 para 500, por exemplo), rode o ingest
-de novo e compare — esse é o experimento que vale contar na entrevista.
+Se a resposta da pergunta 4 vier fraca, eu mudo o tamanho do
+chunk em `src/chunk.py` (de 800 para 500, por exemplo), rodo o ingest
+de novo e comparo — esse é o experimento que mais ensina sobre chunking.
 
-**Teste extra, só do Python:** rode a mesma pergunta nos dois projetos
-(`npm run ask` no Node e `python -m src.ask` aqui) e compare as fontes
+**Teste extra, só do Python:** eu rodo a mesma pergunta nos dois projetos
+(`npm run ask` no Node e `python -m src.ask` aqui) e comparo as fontes
 mostradas. Se os trechos recuperados forem diferentes, o bug está no
-seu port — e achar ele é o melhor treino de Python do dia.
+meu port — e achar ele é o melhor treino de Python do dia.

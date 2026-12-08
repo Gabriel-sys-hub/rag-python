@@ -1,7 +1,7 @@
 # Python para quem vem do TypeScript — cola rápida
 
-Você já sabe programar; só falta o vocabulário. Cada linha abaixo aparece
-de verdade neste projeto — procure onde ela está.
+Eu já sei programar; só falta o vocabulário. Cada linha abaixo aparece
+de verdade neste projeto — dá para procurar onde ela está.
 
 ## O essencial
 
@@ -46,7 +46,7 @@ de verdade neste projeto — procure onde ela está.
    trecho que faltava antes?
 3. Em `ollama_client.py`, faça `chat()` imprimir quantos caracteres tinha
    o contexto enviado — é o primeiro passo para entender custo por token.
-4. **Bônus (FastAPI, o que a Jump pede):** crie `api.py` com um endpoint
+4. **Bônus (FastAPI):** crie `api.py` com um endpoint
    `POST /ask` que chama a mesma lógica de `ask.py` e devolve
    `{"answer": ..., "sources": [...]}`. Rode com
    `uvicorn api:app --reload` e teste com `curl`.

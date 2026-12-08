@@ -24,7 +24,7 @@ Porque o contexto do modelo é limitado, custa por token e o modelo se perde no 
 - PostgreSQL com a extensão `pgvector`
 - Ollama rodando (`ollama serve`) com dois modelos:
   - embeddings: `nomic-embed-text` (768 dimensões)
-  - chat: `llama3.1` (ou outro — dá pra trocar no `.env`)
+  - chat: `llama3.1` (ou outro — dá para trocar no `.env`)
 
 ## Começo rápido
 
@@ -32,7 +32,7 @@ Porque o contexto do modelo é limitado, custa por token e o modelo se perde no 
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # ajuste DATABASE_URL e os modelos, se preciso
+cp .env.example .env        # ajuste DATABASE_URL e os modelos, se necessário
 psql "$DATABASE_URL" -f schema.sql
 python -m src.ingest        # indexa os documentos de exemplo em docs/
 python -m src.ask "o que é RAG?"
@@ -42,11 +42,11 @@ python -m src.ask "o que é RAG?"
 
 | Arquivo | Papel |
 |---|---|
-| `src/chunk.py` | Quebra o texto em pedaços de ~800 caracteres, com overlap de 100 e corte no último espaço, pra não partir palavra no meio. |
+| `src/chunk.py` | Quebra o texto em pedaços de ~800 caracteres, com overlap de 100 e corte no último espaço, para não partir uma palavra no meio. |
 | `src/ollama_client.py` | Cliente HTTP do Ollama: embeddings e chat, só com `urllib` da biblioteca padrão. |
 | `src/db.py` | Conexão com o Postgres (`psycopg`, versão 3). |
 | `src/config.py` | Lê o `.env` (`DATABASE_URL`, modelos, URL do Ollama). |
-| `src/ingest.py` | Lê `docs/`, faz chunking, gera os embeddings e insere no banco. Apaga a tabela antes, pra não duplicar a cada rodada. |
+| `src/ingest.py` | Lê `docs/`, faz chunking, gera os embeddings e insere no banco. Apaga a tabela antes, para não duplicar os registros a cada rodada. |
 | `src/ask.py` | Busca os trechos com distância de cosseno (`<=>` do pgvector), monta o prompt e pergunta ao modelo. O prompt pede para responder **somente** com o contexto — se não estiver lá, ele diz que não encontrou, em vez de inventar. |
 | `schema.sql` | A tabela `documents` (id, source, content, embedding) e o índice HNSW para a busca por similaridade. |
 
